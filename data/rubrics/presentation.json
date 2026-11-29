@@ -1,0 +1,72 @@
+{
+  "id": "rubric-presentation",
+  "title": "Rubrik Penilaian Pembentangan (70:30 Hibrid MBOT / MQA / NOBLe-E)",
+  "standards": ["MQA MQF 2.0 (2024)", "NOBLe-E (KPT)", "MBOT TTAC Standard"],
+  "criteria": [
+    {
+      "id": "c1",
+      "name": "1. Kualiti Kandungan, Analisis Data & Penguasaan Teori",
+      "category": "Teras Teknikal MBOT (30%)",
+      "weight": 30,
+      "descriptors": {
+        "1": "Analisis sangat cetek, salah faham konsep utama, dan tiada bukti rujukan.",
+        "2": "Analisis cetek, kesilapan fakta kecil, dan rujukan akademik tidak mencukupi.",
+        "3": "Penjelasan memadai, disokong 1 sumber asas; analisis sederhana.",
+        "4": "Analisis mendalam, tepat, disokong 2 sumber akademik sah; fakta kukuh.",
+        "5": "Analisis amat mendalam, tepat, disokong ≥3 sumber akademik sah; amat kukuh."
+      }
+    },
+    {
+      "id": "c2",
+      "name": "2. Kemahiran Penyampaian Lisan & Demonstrasi Teknikal",
+      "category": "Teras Teknikal MBOT (25%)",
+      "weight": 25,
+      "descriptors": {
+        "1": "Penyampaian tidak lancar, membaca slaid sepenuhnya, tiada interaksi.",
+        "2": "Penyampaian kurang lancar, sebutan kabur, bergantung pada teks slaid.",
+        "3": "Penyampaian jelas tetapi kerap merujuk nota, slaid agak padat.",
+        "4": "Bertutur jelas & yakin, sebutan tepat, visual slaid kemas.",
+        "5": "Bertutur amat jelas & yakin, sebutan tepat, visual slaid amat profesional."
+      }
+    },
+    {
+      "id": "c3",
+      "name": "3. Struktur Pembentangan & Sesi Soal Jawab Kritikal",
+      "category": "Teras Teknikal MBOT (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Pembentangan kucar-kacir/tiada struktur logik, gagal menjawab soalan.",
+        "2": "Aliran kurang teratur, ragu-ragu/kurang tepat menjawab soalan.",
+        "3": "Aliran memadai, menjawab soalan asas tetapi kurang mendalam.",
+        "4": "Aliran teratur & logik, mampu menjawab soalan panel dengan jelas.",
+        "5": "Aliran amat teratur, menjawab soalan kritikal berasaskan bukti secara tepat."
+      }
+    },
+    {
+      "id": "c4",
+      "name": "4. Integriti Data, Etika Profesional & Kepatuhan OSH",
+      "category": "Integrasi VBE (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Terdapat unsur plagiat/fabrikasi data, melanggar etika & OSH.",
+        "2": "Rujukan tidak lengkap, etika pemakaian kurang baik, lebih masa ketara.",
+        "3": "Data asli tetapi terdapat sedikit kelemahan format rujukan atau etika masa.",
+        "4": "Data asli & bebas plagiat, berpakaian kemas, menepati masa.",
+        "5": "Data 100% asli, etika & OSH sempurna, menepati masa secara tepat."
+      }
+    },
+    {
+      "id": "c5",
+      "name": "5. Pertimbangan Kelestarian Sumber & Impak Industri",
+      "category": "Integrasi ESD/SC (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Tiada sebarang kesedaran/pertimbangan etika & kelestarian.",
+        "2": "Menyentuh kelestarian secara sekadar hiasan tanpa kaitan nyata.",
+        "3": "Menyebut elemen kelestarian secara umum tanpa perincian praktikal.",
+        "4": "Membincangkan impak kelestarian (ESD) dengan cadangan praktikal.",
+        "5": "Mengintegrasikan impak alam sekitar/sosial (ESD) secara eksplisit & berjustifikasi."
+      }
+    }
+  ]
+}
