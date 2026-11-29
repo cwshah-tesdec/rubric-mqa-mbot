@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Rubrik MQA / MBOT / NOBLe-E</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="[suspicious link removed]">
+  <!-- SignaturePad CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen pb-12">
+
+  <!-- TOP HEADER BANNER -->
+  <header class="bg-slate-900 text-white py-6 shadow-md border-b-4 border-amber-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-wide">Sistem Pentaksiran Rubrik Hibrid 70:30</h1>
+        <p class="text-slate-300 text-sm mt-1">Jaminan Kualiti MQA MQF 2.0 (2024) | NOBLe-E | MBOT TTAC Standard</p>
+      </div>
+      <div class="flex gap-2 text-xs font-semibold">
+        <span class="bg-blue-800 text-blue-100 px-3 py-1.5 rounded-full border border-blue-600"><i class="fa-solid fa-check-double mr-1"></i> MQA MQF 2.0</span>
+        <span class="bg-emerald-800 text-emerald-100 px-3 py-1.5 rounded-full border border-emerald-600"><i class="fa-solid fa-leaf mr-1"></i> NOBLe-E</span>
+        <span class="bg-amber-800 text-amber-100 px-3 py-1.5 rounded-full border border-amber-600"><i class="fa-solid fa-microchip mr-1"></i> MBOT TTAC</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 mt-8">
+
+    <!-- 1. DASHBOARD PEMILIH RUBRIK -->
+    <section class="bg-white p-6 rounded-xl shadow-sm mb-8 border border-slate-200">
+      <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <i class="fa-solid fa-layer-group text-blue-600"></i> Pilih Jenis Rubrik Penilaian
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button onclick="loadRubric('presentation')" class="rubric-btn p-4 rounded-lg border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-left transition flex items-start gap-3 group">
+          <div class="bg-blue-100 group-hover:bg-blue-600 group-hover:text-white text-blue-700 p-3 rounded-lg text-lg">
+            <i class="fa-solid fa-display"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 group-hover:text-blue-700">Pembentangan (Presentation)</h3>
+            <p class="text-xs text-slate-500 mt-1">Pemberatan 70% Teras + 30% VBE/ESD (Skor 1-5)</p>
+          </div>
+        </button>
+
+        <button onclick="loadRubric('writing')" class="rubric-btn p-4 rounded-lg border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-left transition flex items-start gap-3 group">
+          <div class="bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 p-3 rounded-lg text-lg">
+            <i class="fa-solid fa-file-pen"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 group-hover:text-blue-700">Tugasan Bertulis / Laporan</h3>
+            <p class="text-xs text-slate-500 mt-1">Penilaian Laporan Teknikal & Kajian (Skor 1-5)</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. BORANG BORANG UTAMA (PDF CONTAINER) -->
+    <form id="evaluationForm" onsubmit="return false;">
+      <div id="pdfContent" class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+        
+        <!-- HEADER MAKLUMAT BORANG -->
+        <div class="border-b-2 border-slate-900 pb-4 mb-6 flex justify-between items-start">
+          <div>
+            <h2 id="rubricTitle" class="text-xl font-bold text-slate-900">BORANG PENILAIAN PEMBENTANGAN</h2>
+            <p id="rubricStandards" class="text-xs text-slate-500 mt-1">Standard: MQA MQF 2.0 | NOBLe-E | MBOT TTAC</p>
+          </div>
+          <div class="text-right">
+            <span class="inline-block bg-slate-900 text-amber-400 font-mono text-xs px-3 py-1 rounded">AUDIT-READY</span>
+          </div>
+        </div>
+
+        <!-- MAKLUMAT KURSUS & JAJARAN CLO -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase">Kod & Nama Kursus</label>
+            <input type="text" id="courseInfo" placeholder="Contoh: MET 3013 Safety & OSH Management" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase">Kod CLO / PLO</label>
+            <input type="text" id="cloCode" placeholder="Contoh: CLO 2 (PLO 3 - Analytical Skills)" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+          </div>
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase">Penyataan CLO (Constructive Alignment)</label>
+            <textarea id="cloStatement" rows="2" placeholder="Contoh: Analyze technical system failures and propose corrective actions incorporating OSH safety and material sustainability." class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase">Tajuk Pembentangan / Tugasan</label>
+            <input type="text" id="taskTitle" placeholder="Tajuk Pembentangan Pelajar" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase">Nama Pemeriksa / Penilai</label>
+            <input type="text" id="evaluatorName" placeholder="Nama Pensyarah / Penilai Industri" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+          </div>
+        </div>
+
+        <!-- SENARAI PELAJAR (DINAMIK) -->
+        <div class="mb-6">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="text-sm font-bold text-slate-800 uppercase">Senarai Pelajar Dinilai</h3>
+            <button type="button" onclick="addStudentRow()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded transition"><i class="fa-solid fa-plus mr-1"></i> Tambah Pelajar</button>
+          </div>
+          <div id="studentContainer" class="space-y-2">
+            <div class="flex gap-2 student-row">
+              <input type="text" placeholder="Nama Pelajar" class="w-2/3 p-2 border border-slate-300 rounded text-sm" required>
+              <input type="text" placeholder="No. Matrik / Kad Pelajar" class="w-1/3 p-2 border border-slate-300 rounded text-sm" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- JADUAL RUBRIK (DYNAMICALLY RENDERED) -->
+        <div class="overflow-x-auto mb-6">
+          <table class="w-full border-collapse border border-slate-300 text-xs">
+            <thead>
+              <tr class="bg-slate-900 text-white">
+                <th class="border border-slate-300 p-2 text-left w-1/4">Kriteria Penilaian</th>
+                <th class="border border-slate-300 p-2 text-center">Sangat Lemah (1)</th>
+                <th class="border border-slate-300 p-2 text-center">Lemah (2)</th>
+                <th class="border border-slate-300 p-2 text-center">Sederhana (3)</th>
+                <th class="border border-slate-300 p-2 text-center">Baik (4)</th>
+                <th class="border border-slate-300 p-2 text-center">Cemerlang (5)</th>
+                <th class="border border-slate-300 p-2 text-center w-16">Pilih</th>
+              </tr>
+            </thead>
+            <tbody id="rubricTableBody">
+              <!-- Dynamically populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RUMUSAN MARKAH AUTOMATIK -->
+        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <span class="text-xs text-blue-700 font-bold uppercase tracking-wider block">Keputusan Pentaksiran</span>
+            <span id="gradeStatus" class="text-lg font-extrabold text-blue-900">Sila Lengkapkan Penilaian</span>
+          </div>
+          <div class="flex gap-6 text-right">
+            <div>
+              <span class="text-xs text-slate-500 block">Jumlah Skor Raw</span>
+              <span id="rawScore" class="text-xl font-bold text-slate-800">0 / 25</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">Markah Peratusan Hibrid</span>
+              <span id="finalPercentage" class="text-2xl font-black text-blue-700">0.00%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOMEN PENILAI & TANDATANGAN DIGITAL -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Maklum Balas CQI (Kekuatan & Penambahbaikan)</label>
+            <textarea id="evaluatorComments" rows="5" placeholder="Tuliskan komen konstruktif untuk penambahbaikan pelajar..." class="w-full p-2 border border-slate-300 rounded text-sm"></textarea>
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="block text-xs font-bold text-slate-700 uppercase">Tandatangan Digital Penilai</label>
+              <button type="button" onclick="clearSignature()" class="text-xs text-red-600 hover:underline">Reset Tandatangan</button>
+            </div>
+            <div class="border border-slate-300 rounded bg-slate-50">
+              <canvas id="signaturePad" class="w-full h-32"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER EVIDENS -->
+        <div class="text-center border-t border-slate-200 pt-4 text-xs text-slate-400">
+          Dokumen ini dijana secara digital untuk kegunaan Audit Jaminan Kualiti MQA / MBOT.
+        </div>
+      </div>
+
+      <!-- BUTANG AKSI & EKSPORT -->
+      <div class="flex flex-wrap justify-end gap-3 mt-6">
+        <button type="button" onclick="exportCSV()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-lg shadow transition text-sm flex items-center gap-2">
+          <i class="fa-solid fa-file-excel"></i> Eksport CSV (Excel)
+        </button>
+        <button type="button" onclick="exportPDF()" class="bg-blue-800 hover:bg-blue-900 text-white font-bold px-5 py-2.5 rounded-lg shadow transition text-sm flex items-center gap-2">
+          <i class="fa-solid fa-file-pdf"></i> Eksport PDF (A4 Audit)
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    let currentRubric = null;
+    let signaturePad = null;
+
+    // Inisialisasi Canvas Tandatangan
+    window.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('signaturePad');
+      signaturePad = new SignaturePad(canvas);
+      loadRubric('presentation');
+    });
+
+    // Muat Turun Data Rubrik JSON
+    async function loadRubric(rubricType) {
+      try {
+        const response = await fetch(`data/rubrics/${rubricType}.json`);
+        currentRubric = await response.json();
+        renderRubricTable();
+      } catch (err) {
+        // Fallback Data jika dibuka secara terus tempatan tanpa server
+        console.warn('Fail JSON tidak dijumpai, menggunakan fallback data tempatan.');
+        useFallbackRubric();
+      }
+    }
+
+    function renderRubricTable() {
+      if (!currentRubric) return;
+      document.getElementById('rubricTitle').innerText = currentRubric.title.toUpperCase();
+      document.getElementById('rubricStandards').innerText = `Standard: ${currentRubric.standards.join(' | ')}`;
+
+      const tbody = document.getElementById('rubricTableBody');
+      tbody.innerHTML = '';
+
+      currentRubric.criteria.forEach((crit, idx) => {
+        const row = document.createElement('tr');
+        row.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+        row.innerHTML = `
+          <td class="border border-slate-300 p-2 font-semibold">
+            ${crit.name}
+            <span class="block text-[10px] text-blue-600 font-normal mt-0.5">${crit.category} (Pemberatan: ${crit.weight}%)</span>
+          </td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['1'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['2'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['3'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['4'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['5'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-center">
+            <select class="score-select bg-slate-100 border border-slate-300 rounded p-1 font-bold text-blue-900" onchange="calculateScore()">
+              <option value="0">--</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+      calculateScore();
+    }
+
+    // Pengiraan Automatik Skor & Peratusan Hibrid
+    function calculateScore() {
+      const selects = document.querySelectorAll('.score-select');
+      let totalRaw = 0;
+      let totalWeightedPercentage = 0;
+
+      selects.forEach((select, idx) => {
+        const score = parseInt(select.value) || 0;
+        totalRaw += score;
+        if (currentRubric && currentRubric.criteria[idx]) {
+          const weight = currentRubric.criteria[idx].weight;
+          totalWeightedPercentage += (score / 5) * weight;
+        }
+      });
+
+      document.getElementById('rawScore').innerText = `${totalRaw} / ${selects.length * 5}`;
+      document.getElementById('finalPercentage').innerText = `${totalWeightedPercentage.toFixed(2)}%`;
+
+      const statusEl = document.getElementById('gradeStatus');
+      if (totalWeightedPercentage >= 80) {
+        statusEl.innerText = 'GRED: CEMERLANG (EXCELLENT)';
+        statusEl.className = 'text-lg font-extrabold text-emerald-700';
+      } else if (totalWeightedPercentage >= 65) {
+        statusEl.innerText = 'GRED: BAIK (GOOD)';
+        statusEl.className = 'text-lg font-extrabold text-blue-700';
+      } else if (totalWeightedPercentage >= 50) {
+        statusEl.innerText = 'GRED: LULUS (PASS)';
+        statusEl.className = 'text-lg font-extrabold text-amber-700';
+      } else {
+        statusEl.innerText = 'GRED: GAGAL (FAIL / CQI REQUIRED)';
+        statusEl.className = 'text-lg font-extrabold text-red-700';
+      }
+    }
+
+    function addStudentRow() {
+      const container = document.getElementById('studentContainer');
+      const div = document.createElement('div');
+      div.className = 'flex gap-2 student-row mt-2';
+      div.innerHTML = `
+        <input type="text" placeholder="Nama Pelajar" class="w-2/3 p-2 border border-slate-300 rounded text-sm" required>
+        <input type="text" placeholder="No. Matrik / Kad Pelajar" class="w-1/3 p-2 border border-slate-300 rounded text-sm" required>
+        <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 px-2"><i class="fa-solid fa-trash"></i></button>
+      `;
+      container.appendChild(div);
+    }
+
+    function clearSignature() {
+      if (signaturePad) signaturePad.clear();
+    }
+
+    // Eksport Fail PDF A4
+    function exportPDF() {
+      const element = document.getElementById('pdfContent');
+      const opt = {
+        margin:       0.3,
+        filename:     `Borang_Rubrik_${Date.now()}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    // Eksport Data ke CSV
+    function exportCSV() {
+      const course = document.getElementById('courseInfo').value || 'Kursus';
+      const clo = document.getElementById('cloCode').value || 'CLO';
+      const score = document.getElementById('finalPercentage').innerText;
+
+      let csvContent = "data:text/csv;charset=utf-8,";
+      csvContent += "Kod Kursus,Kod CLO,Markah Peratusan\n";
+      csvContent += `"${course}","${clo}","${score}"\n`;
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Data_Penilaian_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function useFallbackRubric() {
+      currentRubric = {
+        title: "Rubrik Penilaian Pembentangan (70:30 Hibrid)",
+        standards: ["MQA MQF 2.0", "NOBLe-E", "MBOT TTAC"],
+        criteria: [
+          { name: "1. Kualiti Kandungan & Teori", category: "Teras (30%)", weight: 30, descriptors: { "1": "Sangat Lemah", "5": "Amat Cemerlang" } },
+          { name: "2. Kemahiran Penyampaian Lisan", category: "Teras (25%)", weight: 25, descriptors: { "1": "Membaca Slaid", "5": "Amat Profesional" } },
+          { name: "3. Soal Jawab Kritikal", category: "Teras (15%)", weight: 15, descriptors: { "1": "Gagal Jawab", "5": "Tepat Berbukti" } },
+          { name: "4. Integriti & OSH (VBE)", category: "VBE (15%)", weight: 15, descriptors: { "1": "Melanggar Etika", "5": "Sempurna" } },
+          { name: "5. Kelestarian (ESD/SC)", category: "ESD (15%)", weight: 15, descriptors: { "1": "Tiada Kesedaran", "5": "Eksplisit" } }
+        ]
+      };
+      renderRubricTable();
+    }
+  </script>
+</body>
+</html>
