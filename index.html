@@ -7,7 +7,7 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome CDN -->
-  <link rel="stylesheet" href="[suspicious link removed]">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <!-- SignaturePad CDN -->
   <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
   <!-- html2pdf.js CDN -->
@@ -32,43 +32,27 @@
 
   <main class="max-w-6xl mx-auto px-4 mt-8">
 
-    <!-- 1. DASHBOARD PEMILIH RUBRIK -->
-    <section class="bg-white p-6 rounded-xl shadow-sm mb-8 border border-slate-200">
-      <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-        <i class="fa-solid fa-layer-group text-blue-600"></i> Pilih Jenis Rubrik Penilaian
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button onclick="loadRubric('presentation')" class="rubric-btn p-4 rounded-lg border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-left transition flex items-start gap-3 group">
-          <div class="bg-blue-100 group-hover:bg-blue-600 group-hover:text-white text-blue-700 p-3 rounded-lg text-lg">
-            <i class="fa-solid fa-display"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 group-hover:text-blue-700">Pembentangan (Presentation)</h3>
-            <p class="text-xs text-slate-500 mt-1">Pemberatan 70% Teras + 30% VBE/ESD (Skor 1-5)</p>
-          </div>
-        </button>
-
-        <button onclick="loadRubric('writing')" class="rubric-btn p-4 rounded-lg border-2 border-slate-200 hover:border-blue-600 hover:bg-blue-50 text-left transition flex items-start gap-3 group">
-          <div class="bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white text-emerald-700 p-3 rounded-lg text-lg">
-            <i class="fa-solid fa-file-pen"></i>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 group-hover:text-blue-700">Tugasan Bertulis / Laporan</h3>
-            <p class="text-xs text-slate-500 mt-1">Penilaian Laporan Teknikal & Kajian (Skor 1-5)</p>
-          </div>
-        </button>
+    <!-- 1. STATUS RUBRIK JSON -->
+    <section class="bg-white p-4 rounded-xl shadow-sm mb-6 border border-slate-200 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-2 text-sm">
+        <i class="fa-solid fa-file-code text-blue-600"></i>
+        <span class="font-semibold text-slate-800">Sumber Rubrik:</span>
+        <span id="rubricSourceStatus" class="text-slate-600">Memuatkan rubric.json...</span>
       </div>
+      <button type="button" onclick="loadRubricFromJson()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-3 py-1.5 rounded border border-slate-300 transition">
+        <i class="fa-solid fa-rotate mr-1"></i> Muat Semula rubric.json
+      </button>
     </section>
 
-    <!-- 2. BORANG BORANG UTAMA (PDF CONTAINER) -->
+    <!-- 2. BORANG UTAMA (PDF CONTAINER) -->
     <form id="evaluationForm" onsubmit="return false;">
       <div id="pdfContent" class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
-        
+
         <!-- HEADER MAKLUMAT BORANG -->
         <div class="border-b-2 border-slate-900 pb-4 mb-6 flex justify-between items-start">
           <div>
-            <h2 id="rubricTitle" class="text-xl font-bold text-slate-900">BORANG PENILAIAN PEMBENTANGAN</h2>
-            <p id="rubricStandards" class="text-xs text-slate-500 mt-1">Standard: MQA MQF 2.0 | NOBLe-E | MBOT TTAC</p>
+            <h2 id="rubricTitle" class="text-xl font-bold text-slate-900">BORANG PENILAIAN RUBRIK</h2>
+            <p id="rubricStandards" class="text-xs text-slate-500 mt-1">Standard: MQA MQF 2.0 (2024) | NOBLe-E (KPT) | MBOT TTAC Standard</p>
           </div>
           <div class="text-right">
             <span class="inline-block bg-slate-900 text-amber-400 font-mono text-xs px-3 py-1 rounded">AUDIT-READY</span>
@@ -79,23 +63,23 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase">Kod & Nama Kursus</label>
-            <input type="text" id="courseInfo" placeholder="Contoh: MET 3013 Safety & OSH Management" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+            <input type="text" id="courseInfo" placeholder="Contoh: DWT 21303 Weld Design & Basic Code Standard" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase">Kod CLO / PLO</label>
-            <input type="text" id="cloCode" placeholder="Contoh: CLO 2 (PLO 3 - Analytical Skills)" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+            <input type="text" id="cloCode" placeholder="Contoh: CLO 2 (PLO 3 - Analytical Skills)" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white">
           </div>
           <div class="md:col-span-2">
             <label class="block text-xs font-bold text-slate-700 uppercase">Penyataan CLO (Constructive Alignment)</label>
-            <textarea id="cloStatement" rows="2" placeholder="Contoh: Analyze technical system failures and propose corrective actions incorporating OSH safety and material sustainability." class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required></textarea>
+            <textarea id="cloStatement" rows="2" placeholder="Nyatakan hasil pembelajaran kursus yang dijajarkan dengan penilaian ini." class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white"></textarea>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase">Tajuk Pembentangan / Tugasan</label>
-            <input type="text" id="taskTitle" placeholder="Tajuk Pembentangan Pelajar" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+            <label class="block text-xs font-bold text-slate-700 uppercase">Tajuk Tugasan / Laporan</label>
+            <input type="text" id="taskTitle" placeholder="Tajuk Tugasan Pelajar" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 uppercase">Nama Pemeriksa / Penilai</label>
-            <input type="text" id="evaluatorName" placeholder="Nama Pensyarah / Penilai Industri" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white" required>
+            <input type="text" id="evaluatorName" placeholder="Nama Pensyarah / Penilai Industri" class="w-full mt-1 p-2 border border-slate-300 rounded text-sm bg-white">
           </div>
         </div>
 
@@ -107,13 +91,13 @@
           </div>
           <div id="studentContainer" class="space-y-2">
             <div class="flex gap-2 student-row">
-              <input type="text" placeholder="Nama Pelajar" class="w-2/3 p-2 border border-slate-300 rounded text-sm" required>
-              <input type="text" placeholder="No. Matrik / Kad Pelajar" class="w-1/3 p-2 border border-slate-300 rounded text-sm" required>
+              <input type="text" placeholder="Nama Pelajar" class="student-name w-2/3 p-2 border border-slate-300 rounded text-sm bg-white">
+              <input type="text" placeholder="No. Matrik / Kad Pelajar" class="student-matrix w-1/3 p-2 border border-slate-300 rounded text-sm bg-white">
             </div>
           </div>
         </div>
 
-        <!-- JADUAL RUBRIK (DYNAMICALLY RENDERED) -->
+        <!-- JADUAL RUBRIK (DYNAMICALLY RENDERED FROM rubric.json) -->
         <div class="overflow-x-auto mb-6">
           <table class="w-full border-collapse border border-slate-300 text-xs">
             <thead>
@@ -124,12 +108,10 @@
                 <th class="border border-slate-300 p-2 text-center">Sederhana (3)</th>
                 <th class="border border-slate-300 p-2 text-center">Baik (4)</th>
                 <th class="border border-slate-300 p-2 text-center">Cemerlang (5)</th>
-                <th class="border border-slate-300 p-2 text-center w-16">Pilih</th>
+                <th class="border border-slate-300 p-2 text-center w-20">Skor (1-5)</th>
               </tr>
             </thead>
-            <tbody id="rubricTableBody">
-              <!-- Dynamically populated by JS -->
-            </tbody>
+            <tbody id="rubricTableBody"></tbody>
           </table>
         </div>
 
@@ -163,7 +145,7 @@
               <button type="button" onclick="clearSignature()" class="text-xs text-red-600 hover:underline">Reset Tandatangan</button>
             </div>
             <div class="border border-slate-300 rounded bg-slate-50">
-              <canvas id="signaturePad" class="w-full h-32"></canvas>
+              <canvas id="signaturePad" class="w-full h-32 block"></canvas>
             </div>
           </div>
         </div>
@@ -186,52 +168,157 @@
     </form>
   </main>
 
-  <!-- JAVASCRIPT LOGIC -->
   <script>
-    let currentRubric = null;
+    const FALLBACK_RUBRIC = {
+      id: "rubric-assignment",
+      title: "Rubrik Penilaian Tugasan Bertulis / Written Assignment (70:30 Hybrid MQA/MBOT)",
+      standards: ["MQA MQF 2.0 (2024)", "NOBLe-E (KPT)", "MBOT TTAC Standard"],
+      criteria: [
+        {
+          id: "c1",
+          name: "1. Research Depth & Theoretical Analysis",
+          category: "Core Technical Domain (30%)",
+          weight: 30,
+          descriptors: {
+            "1": "Superficial analysis; inaccurate facts; zero scholarly references.",
+            "2": "Shallow analysis; minor factual errors; insufficient academic sources.",
+            "3": "Adequate explanation; supported by 1-2 basic academic references.",
+            "4": "In-depth, accurate analysis; supported by 2-3 valid academic sources.",
+            "5": "Comprehensive, critical analysis; supported by at least 3 peer-reviewed sources."
+          }
+        },
+        {
+          id: "c2",
+          name: "2. Problem Solving & Solution Formulation",
+          category: "Core Technical Domain (25%)",
+          weight: 25,
+          descriptors: {
+            "1": "Fails to identify core problems; unviable or irrelevant solutions.",
+            "2": "Identifies problems loosely; solutions lack technical feasibility.",
+            "3": "Identifies core issues adequately; proposes workable standard solutions.",
+            "4": "Clear problem identification; formulates well-reasoned, practical solutions.",
+            "5": "Rigorous diagnosis; formulates innovative and well-justified technical solutions."
+          }
+        },
+        {
+          id: "c3",
+          name: "3. Organization, Formatting & Document Structure",
+          category: "Core Technical Domain (15%)",
+          weight: 15,
+          descriptors: {
+            "1": "Disorganized structure; severe grammatical errors; ignores formatting guidelines.",
+            "2": "Weak structure and flow; noticeable grammatical errors and inconsistent formatting.",
+            "3": "Acceptable organization; minor typos; adheres to basic formatting.",
+            "4": "Well-structured with logical flow; clear technical language and neat formatting.",
+            "5": "Flawless structure; professional technical prose; perfect formatting."
+          }
+        },
+        {
+          id: "c4",
+          name: "4. Academic Integrity, Ethics & OSH Compliance (VBE)",
+          category: "VBE Supporting Domain (15%)",
+          weight: 15,
+          descriptors: {
+            "1": "Contains plagiarized data/text; breaches professional conduct or OSH codes.",
+            "2": "Incomplete citations; minor breaches in professional formatting or safety.",
+            "3": "Original data; basic citation compliance with minor formatting lapses.",
+            "4": "Original, plagiarism-free work; proper citation formatting and ethical conduct.",
+            "5": "100% original data; flawless citation format; exemplary professional ethics."
+          }
+        },
+        {
+          id: "c5",
+          name: "5. Sustainability & Systemic Impact Analysis (ESD)",
+          category: "ESD Supporting Domain (15%)",
+          weight: 15,
+          descriptors: {
+            "1": "Completely ignores environmental, social, or economic sustainability impacts.",
+            "2": "Superficial mention of sustainability without practical connection.",
+            "3": "General consideration of sustainability factors without detailed applications.",
+            "4": "Clear analysis of environmental/social impacts with practical recommendations.",
+            "5": "Explicit integration of systems thinking and long-term sustainability analysis."
+          }
+        }
+      ]
+    };
+
+    let currentRubric = FALLBACK_RUBRIC;
     let signaturePad = null;
 
-    // Inisialisasi Canvas Tandatangan
-    window.addEventListener('DOMContentLoaded', () => {
-      const canvas = document.getElementById('signaturePad');
-      signaturePad = new SignaturePad(canvas);
-      loadRubric('presentation');
-    });
-
-    // Muat Turun Data Rubrik JSON
-    async function loadRubric(rubricType) {
-      try {
-        const response = await fetch(`data/rubrics/${rubricType}.json`);
-        currentRubric = await response.json();
-        renderRubricTable();
-      } catch (err) {
-        // Fallback Data jika dibuka secara terus tempatan tanpa server
-        console.warn('Fail JSON tidak dijumpai, menggunakan fallback data tempatan.');
-        useFallbackRubric();
+    function resizeSignatureCanvas() {
+      const canvas = document.getElementById("signaturePad");
+      if (!canvas || !signaturePad) return;
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const data = signaturePad.toData();
+      canvas.width = canvas.offsetWidth * ratio;
+      canvas.height = canvas.offsetHeight * ratio;
+      canvas.getContext("2d").scale(ratio, ratio);
+      signaturePad.clear();
+      if (data && data.length > 0) {
+        signaturePad.fromData(data);
       }
     }
 
-    function renderRubricTable() {
-      if (!currentRubric) return;
-      document.getElementById('rubricTitle').innerText = currentRubric.title.toUpperCase();
-      document.getElementById('rubricStandards').innerText = `Standard: ${currentRubric.standards.join(' | ')}`;
+    window.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("signaturePad");
+      signaturePad = new SignaturePad(canvas);
+      resizeSignatureCanvas();
+      window.addEventListener("resize", resizeSignatureCanvas);
+      loadRubricFromJson();
+    });
 
-      const tbody = document.getElementById('rubricTableBody');
-      tbody.innerHTML = '';
+    async function loadRubricFromJson() {
+      const statusEl = document.getElementById("rubricSourceStatus");
+      try {
+        const response = await fetch("./rubric.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+        if (!data || !Array.isArray(data.criteria) || data.criteria.length === 0) {
+          throw new Error("Struktur JSON tidak sah (tiada kriteria)");
+        }
+        currentRubric = data;
+        statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">Aktif dari ./rubric.json</span> (${data.criteria.length} kriteria)`;
+      } catch (err) {
+        currentRubric = FALLBACK_RUBRIC;
+        statusEl.innerHTML = `<span class="text-amber-700 font-semibold">Menggunakan rubrik lalai</span> (${err.message})`;
+      }
+      renderRubricTable();
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRubricTable() {
+      document.getElementById("rubricTitle").textContent = (currentRubric.title || "BORANG PENILAIAN RUBRIK").toUpperCase();
+      const standards = Array.isArray(currentRubric.standards) && currentRubric.standards.length > 0
+        ? currentRubric.standards.join(" | ")
+        : "MQA MQF 2.0 | NOBLe-E | MBOT TTAC";
+      document.getElementById("rubricStandards").textContent = `Standard: ${standards}`;
+
+      const tbody = document.getElementById("rubricTableBody");
+      tbody.innerHTML = "";
 
       currentRubric.criteria.forEach((crit, idx) => {
-        const row = document.createElement('tr');
-        row.className = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
-        row.innerHTML = `
+        const desc = crit.descriptors || {};
+        const tr = document.createElement("tr");
+        tr.className = idx % 2 === 0 ? "bg-white" : "bg-slate-50";
+        tr.innerHTML = `
           <td class="border border-slate-300 p-2 font-semibold">
-            ${crit.name}
-            <span class="block text-[10px] text-blue-600 font-normal mt-0.5">${crit.category} (Pemberatan: ${crit.weight}%)</span>
+            ${escapeHtml(crit.name)}
+            <span class="block text-[10px] text-blue-600 font-normal mt-0.5">${escapeHtml(crit.category || "")} (Pemberatan: ${Number(crit.weight) || 0}%)</span>
           </td>
-          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['1'] || '-'}</td>
-          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['2'] || '-'}</td>
-          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['3'] || '-'}</td>
-          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['4'] || '-'}</td>
-          <td class="border border-slate-300 p-2 text-[11px] text-slate-500">${crit.descriptors['5'] || '-'}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-600">${escapeHtml(desc["1"] || "-")}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-600">${escapeHtml(desc["2"] || "-")}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-600">${escapeHtml(desc["3"] || "-")}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-600">${escapeHtml(desc["4"] || "-")}</td>
+          <td class="border border-slate-300 p-2 text-[11px] text-slate-600">${escapeHtml(desc["5"] || "-")}</td>
           <td class="border border-slate-300 p-2 text-center">
             <select class="score-select bg-slate-100 border border-slate-300 rounded p-1 font-bold text-blue-900" onchange="calculateScore()">
               <option value="0">--</option>
@@ -243,52 +330,52 @@
             </select>
           </td>
         `;
-        tbody.appendChild(row);
+        tbody.appendChild(tr);
       });
+
       calculateScore();
     }
 
-    // Pengiraan Automatik Skor & Peratusan Hibrid
     function calculateScore() {
-      const selects = document.querySelectorAll('.score-select');
+      const selects = document.querySelectorAll(".score-select");
       let totalRaw = 0;
       let totalWeightedPercentage = 0;
 
       selects.forEach((select, idx) => {
-        const score = parseInt(select.value) || 0;
+        const score = parseInt(select.value, 10) || 0;
         totalRaw += score;
         if (currentRubric && currentRubric.criteria[idx]) {
-          const weight = currentRubric.criteria[idx].weight;
+          const weight = Number(currentRubric.criteria[idx].weight) || 0;
           totalWeightedPercentage += (score / 5) * weight;
         }
       });
 
-      document.getElementById('rawScore').innerText = `${totalRaw} / ${selects.length * 5}`;
-      document.getElementById('finalPercentage').innerText = `${totalWeightedPercentage.toFixed(2)}%`;
+      document.getElementById("rawScore").textContent = `${totalRaw} / ${selects.length * 5}`;
+      document.getElementById("finalPercentage").textContent = `${totalWeightedPercentage.toFixed(2)}%`;
 
-      const statusEl = document.getElementById('gradeStatus');
+      const statusEl = document.getElementById("gradeStatus");
       if (totalWeightedPercentage >= 80) {
-        statusEl.innerText = 'GRED: CEMERLANG (EXCELLENT)';
-        statusEl.className = 'text-lg font-extrabold text-emerald-700';
+        statusEl.textContent = "GRED: CEMERLANG (EXCELLENT)";
+        statusEl.className = "text-lg font-extrabold text-emerald-700";
       } else if (totalWeightedPercentage >= 65) {
-        statusEl.innerText = 'GRED: BAIK (GOOD)';
-        statusEl.className = 'text-lg font-extrabold text-blue-700';
+        statusEl.textContent = "GRED: BAIK (GOOD)";
+        statusEl.className = "text-lg font-extrabold text-blue-700";
       } else if (totalWeightedPercentage >= 50) {
-        statusEl.innerText = 'GRED: LULUS (PASS)';
-        statusEl.className = 'text-lg font-extrabold text-amber-700';
+        statusEl.textContent = "GRED: LULUS (PASS)";
+        statusEl.className = "text-lg font-extrabold text-amber-700";
       } else {
-        statusEl.innerText = 'GRED: GAGAL (FAIL / CQI REQUIRED)';
-        statusEl.className = 'text-lg font-extrabold text-red-700';
+        statusEl.textContent = "GRED: GAGAL (FAIL / CQI REQUIRED)";
+        statusEl.className = "text-lg font-extrabold text-red-700";
       }
     }
 
     function addStudentRow() {
-      const container = document.getElementById('studentContainer');
-      const div = document.createElement('div');
-      div.className = 'flex gap-2 student-row mt-2';
+      const container = document.getElementById("studentContainer");
+      const div = document.createElement("div");
+      div.className = "flex gap-2 student-row mt-2";
       div.innerHTML = `
-        <input type="text" placeholder="Nama Pelajar" class="w-2/3 p-2 border border-slate-300 rounded text-sm" required>
-        <input type="text" placeholder="No. Matrik / Kad Pelajar" class="w-1/3 p-2 border border-slate-300 rounded text-sm" required>
+        <input type="text" placeholder="Nama Pelajar" class="student-name w-2/3 p-2 border border-slate-300 rounded text-sm bg-white">
+        <input type="text" placeholder="No. Matrik / Kad Pelajar" class="student-matrix w-1/3 p-2 border border-slate-300 rounded text-sm bg-white">
         <button type="button" onclick="this.parentElement.remove()" class="text-red-500 hover:text-red-700 px-2"><i class="fa-solid fa-trash"></i></button>
       `;
       container.appendChild(div);
@@ -298,51 +385,52 @@
       if (signaturePad) signaturePad.clear();
     }
 
-    // Eksport Fail PDF A4
-    function exportPDF() {
-      const element = document.getElementById('pdfContent');
-      const opt = {
-        margin:       0.3,
-        filename:     `Borang_Rubrik_${Date.now()}.pdf`,
-        image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2 },
-        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
-      };
-      html2pdf().set(opt).from(element).save();
+    function csvCell(value) {
+      const str = String(value ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
     }
 
-    // Eksport Data ke CSV
     function exportCSV() {
-      const course = document.getElementById('courseInfo').value || 'Kursus';
-      const clo = document.getElementById('cloCode').value || 'CLO';
-      const score = document.getElementById('finalPercentage').innerText;
+      const course = document.getElementById("courseInfo").value.trim();
+      const clo = document.getElementById("cloCode").value.trim();
+      const evaluator = document.getElementById("evaluatorName").value.trim();
+      const score = document.getElementById("finalPercentage").textContent.trim();
+      const grade = document.getElementById("gradeStatus").textContent.trim();
 
-      let csvContent = "data:text/csv;charset=utf-8,";
-      csvContent += "Kod Kursus,Kod CLO,Markah Peratusan\n";
-      csvContent += `"${course}","${clo}","${score}"\n`;
+      const students = Array.from(document.querySelectorAll(".student-row"))
+        .map((row) => {
+          const name = row.querySelector(".student-name")?.value.trim() || "";
+          const matrix = row.querySelector(".student-matrix")?.value.trim() || "";
+          return name || matrix ? `${name} (${matrix})` : "";
+        })
+        .filter(Boolean)
+        .join("; ");
 
-      const encodedUri = encodeURI(csvContent);
+      const headers = ["Kod & Nama Kursus", "Kod CLO/PLO", "Pelajar & Matrik", "Penilai", "Markah Peratusan", "Keputusan"];
+      const rowData = [course, clo, students, evaluator, score, grade];
+      const csvText = "\uFEFF" + [headers.map(csvCell).join(","), rowData.map(csvCell).join(",")].join("\r\n");
+
+      const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
-      link.setAttribute("href", encodedUri);
-      link.setAttribute("download", `Data_Penilaian_${Date.now()}.csv`);
+      link.href = url;
+      link.download = `Data_Penilaian_${Date.now()}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
-    function useFallbackRubric() {
-      currentRubric = {
-        title: "Rubrik Penilaian Pembentangan (70:30 Hibrid)",
-        standards: ["MQA MQF 2.0", "NOBLe-E", "MBOT TTAC"],
-        criteria: [
-          { name: "1. Kualiti Kandungan & Teori", category: "Teras (30%)", weight: 30, descriptors: { "1": "Sangat Lemah", "5": "Amat Cemerlang" } },
-          { name: "2. Kemahiran Penyampaian Lisan", category: "Teras (25%)", weight: 25, descriptors: { "1": "Membaca Slaid", "5": "Amat Profesional" } },
-          { name: "3. Soal Jawab Kritikal", category: "Teras (15%)", weight: 15, descriptors: { "1": "Gagal Jawab", "5": "Tepat Berbukti" } },
-          { name: "4. Integriti & OSH (VBE)", category: "VBE (15%)", weight: 15, descriptors: { "1": "Melanggar Etika", "5": "Sempurna" } },
-          { name: "5. Kelestarian (ESD/SC)", category: "ESD (15%)", weight: 15, descriptors: { "1": "Tiada Kesedaran", "5": "Eksplisit" } }
-        ]
+    function exportPDF() {
+      const element = document.getElementById("pdfContent");
+      const opt = {
+        margin: 0.3,
+        filename: `Borang_Rubrik_${Date.now()}.pdf`,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: "in", format: "a4", orientation: "portrait" }
       };
-      renderRubricTable();
+      html2pdf().set(opt).from(element).save();
     }
   </script>
 </body>
