@@ -1,76 +1,941 @@
-{
-  "id": "rubric-assignment",
-  "title": "Rubrik Penilaian Tugasan Bertulis / Written Assignment (70:30 Hybrid MQA/MBOT)",
-  "standards": [
-    "MQA MQF 2.0 (2024)",
-    "NOBLe-E (KPT)",
-    "MBOT TTAC Standard"
-  ],
-  "criteria": [
-    {
-      "id": "c1",
-      "name": "1. Research Depth & Theoretical Analysis",
-      "category": "Core Technical Domain (30%)",
-      "weight": 30,
-      "descriptors": {
-        "1": "Superficial analysis; inaccurate facts; zero scholarly references.",
-        "2": "Shallow analysis; minor factual errors; insufficient academic sources.",
-        "3": "Adequate explanation; supported by 1-2 basic academic references.",
-        "4": "In-depth, accurate analysis; supported by 2-3 valid academic sources.",
-        "5": "Comprehensive, critical analysis; supported by >=3 peer-reviewed sources."
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubric - Written Assignment / Penilaian Tugasan Bertulis (70:30 Hybrid MQA/MBOT)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Print optimization for A4 Landscape/Portrait academic hardcopy */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm 12mm;
       }
-    },
-    {
-      "id": "c2",
-      "name": "2. Problem Solving & Solution Formulation",
-      "category": "Core Technical Domain (25%)",
-      "weight": 25,
-      "descriptors": {
-        "1": "Fails to identify core problems; unviable or irrelevant solutions.",
-        "2": "Identifies problems loosely; solutions lack technical feasibility.",
-        "3": "Identifies core issues adequately; proposes workable standard solutions.",
-        "4": "Clear problem identification; formulates well-reasoned, practical solutions.",
-        "5": "Rigorous diagnosis; formulates innovative and well-justified technical solutions."
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9pt !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-    },
-    {
-      "id": "c3",
-      "name": "3. Organization, Formatting & Document Structure",
-      "category": "Core Technical Domain (15%)",
-      "weight": 15,
-      "descriptors": {
-        "1": "Disorganized structure; severe grammatical errors; ignores formatting guidelines.",
-        "2": "Weak structure and flow; noticeable grammatical errors and inconsistent formatting.",
-        "3": "Acceptable organization; minor typos; adheres to basic formatting.",
-        "4": "Well-structured with logical flow; clear technical language and neat formatting.",
-        "5": "Flawless structure; professional technical prose; perfect formatting."
+
+      .no-print {
+        display: none !important;
       }
-    },
-    {
-      "id": "c4",
-      "name": "4. Academic Integrity, Ethics & OSH Compliance (VBE)",
-      "category": "VBE Supporting Domain (15%)",
-      "weight": 15,
-      "descriptors": {
-        "1": "Contains plagiarized data/text; breaches professional conduct or OSH codes.",
-        "2": "Incomplete citations; minor breaches in professional formatting or safety.",
-        "3": "Original data; basic citation compliance with minor formatting lapses.",
-        "4": "Original, plagiarism-free work; proper citation formatting and ethical conduct.",
-        "5": "100% original data; flawless citation format; exemplary professional ethics."
+
+      .print-only {
+        display: block !important;
       }
-    },
-    {
-      "id": "c5",
-      "name": "5. Sustainability & Systemic Impact Analysis (ESD)",
-      "category": "ESD Supporting Domain (15%)",
-      "weight": 15,
-      "descriptors": {
-        "1": "Completely ignores environmental, social, or economic sustainability impacts",
-        "2": "Superficial mention of sustainability without practical connection",
-        "3": "General consideration of sustainability factors without detailed applications",
-        "4": "Clear analysis of environmental/social impacts with practical recommendations.",
-        "5": "Explicit integration of systems thinking and long-term sustainability analysis"
+
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .rubric-table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        page-break-inside: auto;
+      }
+
+      .rubric-table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      .rubric-table th,
+      .rubric-table td {
+        border: 1px solid #94a3b8 !important;
+        padding: 6px 8px !important;
+      }
+
+      .score-cell-selected {
+        background-color: #dbeafe !important;
+        border: 2px solid #1d4ed8 !important;
+        font-weight: 600 !important;
+      }
+
+      input.print-clean-input {
+        border: none !important;
+        border-bottom: 1px solid #64748b !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        padding: 2px 4px !important;
       }
     }
-  ]
-}
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen pb-12">
+
+  <!-- Top Action Toolbar (Hidden when printing) -->
+  <div class="no-print sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white font-bold text-sm shadow-inner">
+          70:30
+        </span>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Interactive Rubric Evaluator</p>
+          <p class="text-sm font-medium text-slate-100 truncate max-w-xs sm:max-w-md">MQA MQF 2.0 &bull; NOBLe-E &bull; MBOT TTAC</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <label
+          for="csv-student-upload"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-600 transition cursor-pointer"
+          title="Upload CSV with Student Name and Matrix ID No."
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Upload Student List (CSV)</span>
+          <span id="csv-count-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded bg-emerald-950 text-emerald-200">0</span>
+        </label>
+        <input id="csv-student-upload" type="file" accept=".csv,text/csv" class="hidden" />
+
+        <button
+          id="btn-autofill"
+          type="button"
+          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+          title="Sample evaluation preview"
+        >
+          Sample Score (B+)
+        </button>
+        <button
+          id="btn-reset"
+          type="button"
+          class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-rose-950 hover:text-rose-200 hover:border-rose-800 text-slate-200 border border-slate-700 transition cursor-pointer"
+        >
+          Reset Scores
+        </button>
+        <button
+          id="btn-print"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Printable Sheet Container -->
+  <main class="print-container max-w-7xl mx-auto mt-6 px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-container">
+
+      <!-- Document Header -->
+      <header class="p-6 sm:p-8 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-white">
+        <!-- 1. Institution Name Header -->
+        <div class="mb-4 pb-3 border-b border-slate-200/80">
+          <label for="institution-name" class="sr-only">Institution Name / Nama Institusi</label>
+          <input
+            id="institution-name"
+            type="text"
+            placeholder="ENTER INSTITUTION / FACULTY NAME (e.g. UNIVERSITI TEKNIKAL MALAYSIA / POLITEKNIK / ILKBS)"
+            class="print-clean-input w-full px-2.5 py-1.5 text-sm sm:text-base font-bold uppercase tracking-wide text-slate-800 placeholder-slate-400 rounded-lg border border-dashed border-slate-300 bg-white/80 focus:bg-white focus:border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                MQA MQF 2.0 (2024)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                NOBLe-E (KPT)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                MBOT TTAC Standard
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              Rubrik Penilaian Tugasan Bertulis / Written Assignment (70:30 Hybrid MQA/MBOT)
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Click any performance band (1–5) per criterion to calculate weighted attainment across Core Technical (70%) and Supporting VBE/ESD (30%) domains.
+            </p>
+          </div>
+
+          <!-- Live Total Score Badge -->
+          <div class="flex items-center gap-4 bg-slate-900 text-white px-5 py-3.5 rounded-xl shrink-0 self-start">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Weighted Score</div>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="total-score-display" class="text-2xl sm:text-3xl font-extrabold tabular-nums">0.00</span>
+                <span class="text-sm text-slate-400 font-medium">/ 100%</span>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-slate-700"></div>
+            <div class="text-center min-w-[3.25rem]">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Grade</div>
+              <div id="grade-display" class="text-2xl font-extrabold text-blue-400 mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidate & Evaluator Metadata Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-5 border-t border-slate-200/80">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Student Name / Nama Pelajar
+              </label>
+              <select
+                id="student-dropdown"
+                aria-label="Select student from uploaded CSV"
+                class="no-print hidden max-w-[165px] px-2 py-0.5 text-[11px] font-medium rounded border border-emerald-300 bg-emerald-50 text-emerald-900 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+              >
+                <option value="">-- Select CSV Student --</option>
+              </select>
+            </div>
+            <input
+              id="student-name"
+              type="text"
+              placeholder="e.g. Ahmad bin Ismail"
+              class="print-clean-input w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="student-id" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+              Matrix / ID No.
+            </label>
+            <input
+              id="student-id"
+              type="text"
+              placeholder="e.g. B092410123"
+              class="print-clean-input w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="course-code" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+              Course Code &amp; Title
+            </label>
+            <input
+              id="course-code"
+              type="text"
+              placeholder="e.g. BMMU 3213 Engineering Tech"
+              class="print-clean-input w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="eval-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
+              Assessment Date
+            </label>
+            <input
+              id="eval-date"
+              type="date"
+              class="print-clean-input w-full px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        <!-- 70:30 Hybrid Domain Breakdown Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <!-- Core Technical Domain (70%) -->
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+            <div class="flex items-center justify-between text-xs font-semibold text-blue-900 mb-1.5">
+              <span>Core Technical Domain (Criteria 1–3)</span>
+              <span class="tabular-nums"><span id="tech-score">0.00</span> / 70.00%</span>
+            </div>
+            <div class="w-full h-2.5 bg-blue-200/70 rounded-full overflow-hidden">
+              <div id="tech-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Supporting Domain VBE + ESD (30%) -->
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+            <div class="flex items-center justify-between text-xs font-semibold text-emerald-900 mb-1.5">
+              <span>Supporting Domain: VBE &amp; ESD (Criteria 4–5)</span>
+              <span class="tabular-nums"><span id="supp-score">0.00</span> / 30.00%</span>
+            </div>
+            <div class="w-full h-2.5 bg-emerald-200/70 rounded-full overflow-hidden">
+              <div id="supp-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Rubric Matrix Table -->
+      <div class="overflow-x-auto">
+        <table class="rubric-table w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-300 text-xs font-bold uppercase tracking-wider text-slate-700">
+              <th class="p-3.5 border-r border-slate-200 min-w-[210px] w-[22%]">
+                Criteria &amp; Domain Weight
+              </th>
+              <th class="p-3 border-r border-slate-200 min-w-[145px] w-[14.2%] bg-rose-50/60 text-rose-900">
+                <div class="flex items-center justify-between">
+                  <span>1 &bull; Very Weak</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-100 text-rose-800">20%</span>
+                </div>
+              </th>
+              <th class="p-3 border-r border-slate-200 min-w-[145px] w-[14.2%] bg-orange-50/60 text-orange-900">
+                <div class="flex items-center justify-between">
+                  <span>2 &bull; Weak</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-100 text-orange-800">40%</span>
+                </div>
+              </th>
+              <th class="p-3 border-r border-slate-200 min-w-[145px] w-[14.2%] bg-amber-50/60 text-amber-900">
+                <div class="flex items-center justify-between">
+                  <span>3 &bull; Satisfactory</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">60%</span>
+                </div>
+              </th>
+              <th class="p-3 border-r border-slate-200 min-w-[145px] w-[14.2%] bg-sky-50/60 text-sky-900">
+                <div class="flex items-center justify-between">
+                  <span>4 &bull; Good</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">80%</span>
+                </div>
+              </th>
+              <th class="p-3 border-r border-slate-200 min-w-[145px] w-[14.2%] bg-emerald-50/60 text-emerald-900">
+                <div class="flex items-center justify-between">
+                  <span>5 &bull; Exemplary</span>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">100%</span>
+                </div>
+              </th>
+              <th class="p-3 text-center min-w-[85px] w-[7%]">
+                Score
+              </th>
+            </tr>
+          </thead>
+          <tbody id="rubric-tbody" class="divide-y divide-slate-200 text-xs sm:text-[13px] leading-relaxed">
+            <!-- Populated dynamically via JavaScript -->
+          </tbody>
+          <tfoot>
+            <tr class="bg-slate-50 border-t-2 border-slate-300 font-bold text-slate-900">
+              <td class="p-3.5 border-r border-slate-200" colspan="6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span>Total Weighted Attainment (70% Core Technical + 30% VBE/ESD Supporting)</span>
+                  <span id="completion-status" class="text-xs font-medium text-slate-500">0 of 5 criteria scored</span>
+                </div>
+              </td>
+              <td class="p-3.5 text-center font-mono text-sm bg-slate-100" id="footer-total">
+                0.00%
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Evaluator Remarks & Sign-off Footer -->
+      <div class="p-6 border-t border-slate-200 bg-slate-50/50 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 flex flex-col">
+          <label for="evaluator-remarks" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+            Evaluator Feedback / Ulasan Penilai
+          </label>
+          <textarea
+            id="evaluator-remarks"
+            rows="4"
+            placeholder="Enter constructive academic & technical feedback..."
+            class="print-clean-input w-full flex-1 px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+          ></textarea>
+        </div>
+        <div class="flex flex-col justify-end space-y-2.5">
+          <div>
+            <div class="border-b border-slate-400 h-12 mb-1"></div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Assessor Signature &amp; Official Stamp</p>
+          </div>
+          <div>
+            <label for="assessor-name" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">
+              Assessor Name / Nama Penilai
+            </label>
+            <input
+              id="assessor-name"
+              type="text"
+              placeholder="e.g. Ts. Dr. Norazlina binti Yusof"
+              class="print-clean-input w-full px-2.5 py-1.5 text-xs font-semibold text-slate-800 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+          <div>
+            <label for="assessor-position" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-0.5">
+              Assessor Position / Jawatan Penilai
+            </label>
+            <input
+              id="assessor-position"
+              type="text"
+              placeholder="e.g. Senior Lecturer / Pensyarah Kanan"
+              class="print-clean-input w-full px-2.5 py-1.5 text-xs text-slate-700 rounded-md border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible JSON & Structural Audit Drawer (Hidden when printing) -->
+    <section class="no-print mt-6 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <button
+        id="toggle-audit-btn"
+        type="button"
+        aria-expanded="false"
+        class="w-full px-6 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100/80 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">
+            !
+          </span>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">JSON &amp; Structural Audit Drawer</h2>
+            <p class="text-xs text-slate-500">Inspect raw rubric schema, HTML entity normalization, and minor formatting observations</p>
+          </div>
+        </div>
+        <svg id="audit-chevron" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+
+      <div id="audit-panel" class="hidden border-t border-slate-200 p-6 space-y-6">
+        <!-- Structural Audit Findings -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+            Automated Schema &amp; Editorial Audit Findings (3 Observations)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200">
+              <div class="flex items-center gap-2 text-xs font-bold text-blue-900 mb-1">
+                <span class="px-1.5 py-0.5 rounded bg-blue-200 text-blue-900 font-mono">c1.descriptors["5"]</span>
+                <span>HTML Entity Escaping</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Raw JSON contains literal <code class="font-mono bg-white px-1 rounded border border-blue-200">&gt;=3</code>. In this rendered preview, it is safely normalized to the typographic symbol <strong class="font-semibold">&ge;3</strong> (<code class="font-mono">&amp;ge;3</code>) to prevent HTML parser ambiguity.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
+              <div class="flex items-center gap-2 text-xs font-bold text-amber-900 mb-1">
+                <span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-900 font-mono">c5.descriptors</span>
+                <span>Punctuation Consistency</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Criteria <code class="font-mono">c1</code>–<code class="font-mono">c4</code> end all descriptor strings with a trailing period (<code class="font-mono">.</code>), whereas <code class="font-mono">c5</code> omits trailing periods on levels <strong>1, 2, 3, and 5</strong> (only level 4 has a period).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200">
+              <div class="flex items-center gap-2 text-xs font-bold text-emerald-900 mb-1">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900 font-mono">category</span>
+                <span>70:30 Hybrid Weight Verification</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <code class="font-mono">c1</code> (30%) + <code class="font-mono">c2</code> (25%) + <code class="font-mono">c3</code> (15%) carry individual weight labels in their <code class="font-mono">category</code> strings and sum cleanly to <strong>70% Core Technical</strong>. <code class="font-mono">c4</code> (15% VBE) + <code class="font-mono">c5</code> (15% ESD) sum to <strong>30% Supporting</strong> (Total = 100%).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Raw JSON Viewer with Copy Button -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Raw Source JSON</h3>
+            <button
+              id="copy-json-btn"
+              type="button"
+              class="px-3 py-1 rounded-md text-xs font-medium bg-slate-800 hover:bg-slate-700 text-white transition cursor-pointer"
+            >
+              Copy JSON
+            </button>
+          </div>
+          <pre id="raw-json-pre" class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed max-h-96"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Message Box (Replaces alert) -->
+  <div
+    id="toast-box"
+    class="no-print fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"
+  >
+    Copied to clipboard
+  </div>
+
+  <script>
+    // Rubric Schema Definition
+    const RUBRIC_DATA = {
+      id: "rubric-assignment",
+      title: "Rubrik Penilaian Tugasan Bertulis / Written Assignment (70:30 Hybrid MQA/MBOT)",
+      standards: ["MQA MQF 2.0 (2024)", "NOBLe-E (KPT)", "MBOT TTAC Standard"],
+      criteria: [
+        {
+          id: "c1",
+          name: "1. Research Depth & Theoretical Analysis",
+          category: "Core Technical Domain (30%)",
+          domainGroup: "technical",
+          weight: 30,
+          descriptors: {
+            "1": "Superficial analysis; inaccurate facts; zero scholarly references.",
+            "2": "Shallow analysis; minor factual errors; insufficient academic sources.",
+            "3": "Adequate explanation; supported by 1-2 basic academic references.",
+            "4": "In-depth, accurate analysis; supported by 2-3 valid academic sources.",
+            "5": "Comprehensive, critical analysis; supported by >=3 peer-reviewed sources."
+          }
+        },
+        {
+          id: "c2",
+          name: "2. Problem Solving & Solution Formulation",
+          category: "Core Technical Domain (25%)",
+          domainGroup: "technical",
+          weight: 25,
+          descriptors: {
+            "1": "Fails to identify core problems; unviable or irrelevant solutions.",
+            "2": "Identifies problems loosely; solutions lack technical feasibility.",
+            "3": "Identifies core issues adequately; proposes workable standard solutions.",
+            "4": "Clear problem identification; formulates well-reasoned, practical solutions.",
+            "5": "Rigorous diagnosis; formulates innovative and well-justified technical solutions."
+          }
+        },
+        {
+          id: "c3",
+          name: "3. Organization, Formatting & Document Structure",
+          category: "Core Technical Domain (15%)",
+          domainGroup: "technical",
+          weight: 15,
+          descriptors: {
+            "1": "Disorganized structure; severe grammatical errors; ignores formatting guidelines.",
+            "2": "Weak structure and flow; noticeable grammatical errors and inconsistent formatting.",
+            "3": "Acceptable organization; minor typos; adheres to basic formatting.",
+            "4": "Well-structured with logical flow; clear technical language and neat formatting.",
+            "5": "Flawless structure; professional technical prose; perfect formatting."
+          }
+        },
+        {
+          id: "c4",
+          name: "4. Academic Integrity, Ethics & OSH Compliance (VBE)",
+          category: "VBE Supporting Domain (15%)",
+          domainGroup: "supporting",
+          weight: 15,
+          descriptors: {
+            "1": "Contains plagiarized data/text; breaches professional conduct or OSH codes.",
+            "2": "Incomplete citations; minor breaches in professional formatting or safety.",
+            "3": "Original data; basic citation compliance with minor formatting lapses.",
+            "4": "Original, plagiarism-free work; proper citation formatting and ethical conduct.",
+            "5": "100% original data; flawless citation format; exemplary professional ethics."
+          }
+        },
+        {
+          id: "c5",
+          name: "5. Sustainability & Systemic Impact Analysis (ESD)",
+          category: "ESD Supporting Domain (15%)",
+          domainGroup: "supporting",
+          weight: 15,
+          descriptors: {
+            "1": "Completely ignores environmental, social, or economic sustainability impacts",
+            "2": "Superficial mention of sustainability without practical connection",
+            "3": "General consideration of sustainability factors without detailed applications",
+            "4": "Clear analysis of environmental/social impacts with practical recommendations.",
+            "5": "Explicit integration of systems thinking and long-term sustainability analysis"
+          }
+        }
+      ]
+    };
+
+    // State: selected score (1..5 or null) per criterion id
+    const selectedScores = {
+      c1: null,
+      c2: null,
+      c3: null,
+      c4: null,
+      c5: null
+    };
+
+    // Format text safely while converting '>=' to '&ge;'
+    function formatDescriptorHTML(text) {
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped.replace(/&gt;=/g, "&ge;");
+    }
+
+    // Standard Malaysian Public University / MQA Grade Mapping
+    function computeLetterGrade(pct, scoredCount) {
+      if (scoredCount === 0) return "—";
+      if (pct >= 80) return "A";
+      if (pct >= 75) return "A-";
+      if (pct >= 70) return "B+";
+      if (pct >= 65) return "B";
+      if (pct >= 60) return "B-";
+      if (pct >= 55) return "C+";
+      if (pct >= 50) return "C";
+      if (pct >= 47) return "C-";
+      if (pct >= 44) return "D+";
+      if (pct >= 40) return "D";
+      return "F";
+    }
+
+    // Show toast notification
+    function showToast(msg) {
+      const toast = document.getElementById("toast-box");
+      toast.textContent = msg;
+      toast.classList.remove("translate-y-16", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-16", "opacity-0");
+      }, 2200);
+    }
+
+    // Render Rubric Table Rows
+    function renderRubricTable() {
+      const tbody = document.getElementById("rubric-tbody");
+      tbody.innerHTML = "";
+
+      RUBRIC_DATA.criteria.forEach((criterion) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/60 transition-colors";
+
+        const badgeColor =
+          criterion.domainGroup === "technical"
+            ? "bg-blue-50 text-blue-700 border-blue-200"
+            : "bg-emerald-50 text-emerald-700 border-emerald-200";
+
+        // Column 1: Criterion Name + Domain Badge
+        const tdMeta = document.createElement("td");
+        tdMeta.className = "p-3.5 border-r border-slate-200 align-top bg-slate-50/40";
+        tdMeta.innerHTML = `
+          <div class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">${criterion.name}</div>
+          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border ${badgeColor}">
+              ${criterion.category}
+            </span>
+          </div>
+        `;
+        tr.appendChild(tdMeta);
+
+        // Columns 2..6: Score Bands 1 to 5
+        [1, 2, 3, 4, 5].forEach((level) => {
+          const td = document.createElement("td");
+          const isSelected = selectedScores[criterion.id] === level;
+          const weightedVal = ((level / 5) * criterion.weight).toFixed(2);
+
+          td.setAttribute("role", "button");
+          td.setAttribute("tabindex", "0");
+          td.setAttribute("aria-pressed", isSelected ? "true" : "false");
+          td.className = [
+            "p-3 border-r border-slate-200 align-top cursor-pointer transition-all select-none relative group",
+            isSelected
+              ? "score-cell-selected bg-blue-50/90 ring-2 ring-inset ring-blue-600 text-slate-900 font-medium"
+              : "hover:bg-blue-50/40 text-slate-600"
+          ].join(" ");
+
+          td.innerHTML = `
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold ${
+                isSelected
+                  ? "bg-blue-600 text-white"
+                  : "bg-slate-200/80 text-slate-700 group-hover:bg-blue-100 group-hover:text-blue-800"
+              }">
+                ${level}
+              </span>
+              <span class="text-[11px] font-mono ${
+                isSelected ? "text-blue-700 font-bold" : "text-slate-400"
+              }">
+                ${weightedVal}%
+              </span>
+            </div>
+            <p class="leading-snug">${formatDescriptorHTML(criterion.descriptors[String(level)])}</p>
+          `;
+
+          // Click & Keyboard Selection Handler
+          const toggleScore = () => {
+            selectedScores[criterion.id] =
+              selectedScores[criterion.id] === level ? null : level;
+            renderRubricTable();
+            updateCalculations();
+          };
+
+          td.addEventListener("click", toggleScore);
+          td.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleScore();
+            }
+          });
+
+          tr.appendChild(td);
+        });
+
+        // Column 7: Calculated Weighted Score for this Row
+        const currentScore = selectedScores[criterion.id];
+        const rowWeighted =
+          currentScore !== null ? ((currentScore / 5) * criterion.weight).toFixed(2) : "—";
+
+        const tdScore = document.createElement("td");
+        tdScore.className =
+          "p-3 text-center align-middle font-mono font-bold bg-slate-50/50 text-slate-900";
+        tdScore.innerHTML =
+          currentScore !== null
+            ? `<div class="text-sm text-blue-700">${rowWeighted}%</div>
+               <div class="text-[10px] font-normal text-slate-500">(${currentScore}/5 &times; ${criterion.weight}%)</div>`
+            : `<span class="text-slate-400 font-normal">—</span>`;
+
+        tr.appendChild(tdScore);
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Recalculate Totals, Domain Breakdown, and Progress Bars
+    function updateCalculations() {
+      let techTotal = 0;
+      let suppTotal = 0;
+      let scoredCount = 0;
+
+      RUBRIC_DATA.criteria.forEach((c) => {
+        const s = selectedScores[c.id];
+        if (s !== null) {
+          scoredCount++;
+          const weighted = (s / 5) * c.weight;
+          if (c.domainGroup === "technical") {
+            techTotal += weighted;
+          } else {
+            suppTotal += weighted;
+          }
+        }
+      });
+
+      const grandTotal = techTotal + suppTotal;
+
+      document.getElementById("total-score-display").textContent = grandTotal.toFixed(2);
+      document.getElementById("footer-total").textContent = `${grandTotal.toFixed(2)}%`;
+      document.getElementById("grade-display").textContent = computeLetterGrade(grandTotal, scoredCount);
+
+      document.getElementById("tech-score").textContent = techTotal.toFixed(2);
+      document.getElementById("tech-bar").style.width = `${(techTotal / 70) * 100}%`;
+
+      document.getElementById("supp-score").textContent = suppTotal.toFixed(2);
+      document.getElementById("supp-bar").style.width = `${(suppTotal / 30) * 100}%`;
+
+      document.getElementById("completion-status").textContent =
+        `${scoredCount} of ${RUBRIC_DATA.criteria.length} criteria scored`;
+    }
+
+    // Parse a single CSV line handling quoted fields
+    function parseCSVLine(line) {
+      const cells = [];
+      let current = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          cells.push(current.trim());
+          current = "";
+        } else {
+          current += ch;
+        }
+      }
+      cells.push(current.trim());
+      return cells;
+    }
+
+    // Parse CSV text into [{ name, matrixId }] array
+    function parseStudentCSV(csvText) {
+      const lines = csvText
+        .replace(/^\uFEFF/, "")
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter((l) => l.length > 0);
+
+      if (lines.length === 0) return [];
+
+      let nameIdx = 0;
+      let idIdx = 1;
+      let startRow = 0;
+
+      const firstCols = parseCSVLine(lines[0]).map((c) => c.toLowerCase());
+      const detectedNameIdx = firstCols.findIndex((c) =>
+        /(name|nama|student|pelajar)/.test(c)
+      );
+      const detectedIdIdx = firstCols.findIndex((c) =>
+        /(matrix|matrik|id|no\.?|matric)/.test(c)
+      );
+
+      if (detectedNameIdx !== -1 || detectedIdIdx !== -1) {
+        startRow = 1;
+        if (detectedNameIdx !== -1) nameIdx = detectedNameIdx;
+        if (detectedIdIdx !== -1) {
+          idIdx = detectedIdIdx;
+        } else {
+          idIdx = nameIdx === 0 ? 1 : 0;
+        }
+      }
+
+      const students = [];
+      for (let i = startRow; i < lines.length; i++) {
+        const cols = parseCSVLine(lines[i]);
+        const name = (cols[nameIdx] || "").trim();
+        const matrixId = (cols[idIdx] || "").trim();
+        if (name || matrixId) {
+          students.push({ name, matrixId });
+        }
+      }
+      return students;
+    }
+
+    // Initialize Page on Load
+    window.addEventListener("DOMContentLoaded", () => {
+      // Default date to today
+      const dateInput = document.getElementById("eval-date");
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+      }
+
+      // Populate Raw JSON inside Audit Drawer (strip internal helper key 'domainGroup')
+      const cleanExportSchema = {
+        id: RUBRIC_DATA.id,
+        title: RUBRIC_DATA.title,
+        standards: RUBRIC_DATA.standards,
+        criteria: RUBRIC_DATA.criteria.map(({ id, name, category, weight, descriptors }) => ({
+          id,
+          name,
+          category,
+          weight,
+          descriptors
+        }))
+      };
+      document.getElementById("raw-json-pre").textContent = JSON.stringify(cleanExportSchema, null, 2);
+
+      // Initial render
+      renderRubricTable();
+      updateCalculations();
+
+      // Toolbar Buttons
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        Object.keys(selectedScores).forEach((k) => (selectedScores[k] = null));
+        renderRubricTable();
+        updateCalculations();
+        showToast("All rubric scores cleared");
+      });
+
+      document.getElementById("btn-autofill").addEventListener("click", () => {
+        selectedScores.c1 = 4; // 24%
+        selectedScores.c2 = 4; // 20%
+        selectedScores.c3 = 3; // 9%  -> Tech = 53%
+        selectedScores.c4 = 4; // 12%
+        selectedScores.c5 = 3; // 9%  -> Supp = 21% -> Total = 74% (B+)
+        renderRubricTable();
+        updateCalculations();
+        showToast("Sample evaluation loaded (74.00% / B+)");
+      });
+
+      document.getElementById("btn-print").addEventListener("click", () => {
+        window.print();
+      });
+
+      // 2. CSV Student List Upload & Dropdown Population
+      let uploadedStudents = [];
+      const csvInput = document.getElementById("csv-student-upload");
+      const csvCountBadge = document.getElementById("csv-count-badge");
+      const studentDropdown = document.getElementById("student-dropdown");
+      const studentNameInput = document.getElementById("student-name");
+      const studentIdInput = document.getElementById("student-id");
+
+      csvInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const text = String(e.target.result || "");
+          const parsed = parseStudentCSV(text);
+
+          if (parsed.length === 0) {
+            showToast("No valid student rows found in CSV");
+            return;
+          }
+
+          uploadedStudents = parsed;
+          studentDropdown.innerHTML = `<option value="">-- Select Student (${parsed.length}) --</option>`;
+          parsed.forEach((st, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = st.matrixId ? `${st.name} (${st.matrixId})` : st.name;
+            studentDropdown.appendChild(opt);
+          });
+
+          studentDropdown.classList.remove("hidden");
+          csvCountBadge.textContent = `${parsed.length} loaded`;
+          csvCountBadge.classList.remove("hidden");
+          showToast(`Loaded ${parsed.length} student(s) from CSV`);
+        };
+        reader.onerror = () => {
+          showToast("Error reading CSV file");
+        };
+        reader.readAsText(file);
+      });
+
+      studentDropdown.addEventListener("change", () => {
+        const idxStr = studentDropdown.value;
+        if (idxStr === "") return;
+        const selected = uploadedStudents[Number(idxStr)];
+        if (selected) {
+          studentNameInput.value = selected.name;
+          studentIdInput.value = selected.matrixId;
+        }
+      });
+
+      // Collapsible JSON & Structural Audit Drawer
+      const toggleAuditBtn = document.getElementById("toggle-audit-btn");
+      const auditPanel = document.getElementById("audit-panel");
+      const auditChevron = document.getElementById("audit-chevron");
+
+      toggleAuditBtn.addEventListener("click", () => {
+        const isHidden = auditPanel.classList.contains("hidden");
+        auditPanel.classList.toggle("hidden");
+        toggleAuditBtn.setAttribute("aria-expanded", String(isHidden));
+        auditChevron.classList.toggle("rotate-180", isHidden);
+      });
+
+      // Copy JSON Button using execCommand fallback
+      document.getElementById("copy-json-btn").addEventListener("click", () => {
+        const jsonText = document.getElementById("raw-json-pre").textContent;
+        const tempArea = document.createElement("textarea");
+        tempArea.value = jsonText;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showToast("Rubric JSON copied to clipboard");
+        } catch (err) {
+          showToast("Unable to copy JSON");
+        }
+        document.body.removeChild(tempArea);
+      });
+    });
+  </script>
+</body>
+</html>
