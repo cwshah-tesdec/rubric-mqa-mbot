@@ -1,0 +1,76 @@
+{
+  "id": "rubric-assignment",
+  "title": "Rubrik Penilaian Tugasan Bertulis / Written Assignment (70:30 Hybrid MQA/MBOT)",
+  "standards": [
+    "MQA MQF 2.0 (2024)",
+    "NOBLe-E (KPT)",
+    "MBOT TTAC Standard"
+  ],
+  "criteria": [
+    {
+      "id": "c1",
+      "name": "1. Research Depth & Theoretical Analysis",
+      "category": "Core Technical Domain (30%)",
+      "weight": 30,
+      "descriptors": {
+        "1": "Superficial analysis; inaccurate facts; zero scholarly references.",
+        "2": "Shallow analysis; minor factual errors; insufficient academic sources.",
+        "3": "Adequate explanation; supported by 1-2 basic academic references.",
+        "4": "In-depth, accurate analysis; supported by 2-3 valid academic sources.",
+        "5": "Comprehensive, critical analysis; supported by >=3 peer-reviewed sources."
+      }
+    },
+    {
+      "id": "c2",
+      "name": "2. Problem Solving & Solution Formulation",
+      "category": "Core Technical Domain (25%)",
+      "weight": 25,
+      "descriptors": {
+        "1": "Fails to identify core problems; unviable or irrelevant solutions.",
+        "2": "Identifies problems loosely; solutions lack technical feasibility.",
+        "3": "Identifies core issues adequately; proposes workable standard solutions.",
+        "4": "Clear problem identification; formulates well-reasoned, practical solutions.",
+        "5": "Rigorous diagnosis; formulates innovative and well-justified technical solutions."
+      }
+    },
+    {
+      "id": "c3",
+      "name": "3. Organization, Formatting & Document Structure",
+      "category": "Core Technical Domain (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Disorganized structure; severe grammatical errors; ignores formatting guidelines.",
+        "2": "Weak structure and flow; noticeable grammatical errors and inconsistent formatting.",
+        "3": "Acceptable organization; minor typos; adheres to basic formatting.",
+        "4": "Well-structured with logical flow; clear technical language and neat formatting.",
+        "5": "Flawless structure; professional technical prose; perfect formatting."
+      }
+    },
+    {
+      "id": "c4",
+      "name": "4. Academic Integrity, Ethics & OSH Compliance (VBE)",
+      "category": "VBE Supporting Domain (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Contains plagiarized data/text; breaches professional conduct or OSH codes.",
+        "2": "Incomplete citations; minor breaches in professional formatting or safety.",
+        "3": "Original data; basic citation compliance with minor formatting lapses.",
+        "4": "Original, plagiarism-free work; proper citation formatting and ethical conduct.",
+        "5": "100% original data; flawless citation format; exemplary professional ethics."
+      }
+    },
+    {
+      "id": "c5",
+      "name": "5. Sustainability & Systemic Impact Analysis (ESD)",
+      "category": "ESD Supporting Domain (15%)",
+      "weight": 15,
+      "descriptors": {
+        "1": "Completely ignores environmental, social, or economic sustainability impacts",
+        "2": "Superficial mention of sustainability without practical connection",
+        "3": "General consideration of sustainability factors without detailed applications",
+        "4": "Clear analysis of environmental/social impacts with practical recommendations.",
+        "5": "Explicit integration of systems thinking and long-term sustainability analysis"
+      }
+    }
+  ]
+}
